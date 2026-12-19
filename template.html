@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Teakline Jepara | Teak furniture collections for hotels and villas</title>
-<meta name="description" content="Three teak and rattan collections made in Jepara, Indonesia: Kalinyamat for hotel guest rooms, Karimun for villa living and dining, Bandengan for pool terraces. Packaged per room, quoted per project.">
+<meta name="description" content="Teak and rattan furniture collections made in Jepara, Indonesia, for hotel guest rooms, villa living and dining rooms, pool terraces, lobbies and restaurants. Packaged per room, quoted per project.">
 <meta property="og:title" content="Teakline Jepara">
 <meta property="og:description" content="Teak furniture collections for hotels and villas, made in Jepara.">
-<meta property="og:image" content="https://teakline-jepara.pages.dev/img/p/KL-01.webp">
+<meta property="og:image" content="https://teakline-jepara.pages.dev/img/c/KR-hero.webp">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#F3EEE5">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -53,54 +53,61 @@ ul{list-style:none;margin:0;padding:0}
 @media (max-width:900px){.nav ul{display:none}}
 
 /* hero */
-.hero{padding:clamp(150px,20vh,200px) 0 clamp(56px,7vh,88px);text-align:center}
-.hero h1{font-size:clamp(46px,7.6vw,116px)}
-.hero h1 em{color:var(--bronze)}
-.hero p{max-width:36em;margin:30px auto 0;font-size:clamp(17px,1.4vw,20px);color:var(--muted)}
-.triptych{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.2vw,16px)}
-.triptych a{display:block;background:var(--paper);overflow:hidden;position:relative}
-.triptych img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform 1.4s var(--ease)}
-.triptych a:hover img{transform:scale(1.035)}
-.triptych span{position:absolute;left:20px;bottom:18px;right:20px;display:flex;justify-content:space-between;align-items:baseline;font-size:14px}
-.triptych b{font-family:var(--display);font-weight:400;font-size:clamp(22px,2.2vw,32px)}
-@media (max-width:760px){.triptych{grid-template-columns:1fr}.triptych img{aspect-ratio:5/4}}
+.hero{position:relative;height:100svh;min-height:620px;color:#F6F1E8;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);animation:settle 2.4s var(--ease) forwards}
+@keyframes settle{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,12,9,.38) 0%,rgba(15,12,9,0) 30%,rgba(15,12,9,0) 38%,rgba(15,12,9,.72) 100%)}
+.hero .wrap{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(40px,7vh,80px)}
+.hero h1{font-size:clamp(48px,7.4vw,118px)}
+.hero h1 em{color:#E3C9A2}
+.hero-foot{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-top:28px;flex-wrap:wrap}
+.hero-foot p{max-width:30em;font-size:clamp(16px,1.3vw,19px);color:rgba(246,241,232,.86)}
+.hero-foot small{font-size:13px;color:rgba(246,241,232,.7)}
+body:not(.scrolled) .nav:not(.solid){color:#F6F1E8}
+.nav:not(.solid) .mark small,.nav:not(.solid) ul a{color:rgba(246,241,232,.78)}
+@media (prefers-reduced-motion:reduce){.hero img{animation:none;transform:none}}
 
-.statement{padding:clamp(110px,14vw,180px) 0}
+.statement{padding:clamp(110px,14vw,180px) 0 clamp(60px,8vw,100px)}
 .statement p{font-family:var(--display);font-size:clamp(30px,3.6vw,52px);line-height:1.18;max-width:21em}
 .statement p span{color:var(--muted)}
 
+/* index */
+.index{padding-bottom:clamp(110px,14vw,180px)}
+.index ul{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(12px,1.4vw,20px)}
+.index a{display:block}
+.index .im{overflow:hidden;background:var(--paper);margin-bottom:14px}
+.index img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform 1.2s var(--ease)}
+.index a:hover img{transform:scale(1.04)}
+.index b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(24px,2vw,30px);line-height:1.1;margin-top:2px}
+.index small{font-size:14px;color:var(--muted)}
+@media (max-width:1000px){.index ul{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){.index ul{grid-template-columns:1fr 1fr}}
+
 /* collection */
-.col{padding:clamp(100px,12vw,160px) 0;border-top:1px solid var(--hair)}
-.col:nth-of-type(even){background:var(--stone)}
-.col-head{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:end;margin-bottom:clamp(40px,5vw,72px)}
-.col-head>div{grid-column:1/7}
+.col{padding:0 0 clamp(100px,12vw,160px)}
+.col:nth-of-type(odd){background:var(--stone)}
+.col-hero{margin:0;overflow:hidden}
+.col-hero img{width:100%;height:min(86vh,62vw);min-height:360px;object-fit:cover}
+.col-head{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding:clamp(56px,7vw,96px) 0 clamp(48px,6vw,80px)}
+.col-head>div:first-child{grid-column:1/7}
 .col-head .room{font-size:14px;color:var(--muted);margin-top:14px}
 .col-head h2{font-size:clamp(56px,8vw,120px);margin-top:4px}
-.col-head .lead{grid-column:8/13;color:var(--muted)}
-.feature{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:center;margin-bottom:clamp(48px,6vw,88px)}
-.feature figure{grid-column:1/8;margin:0;background:var(--paper)}
-.feature figure img{width:100%;aspect-ratio:1/1;object-fit:cover}
-.fi{grid-column:9/13}
-.fi h3{font-size:clamp(34px,3.4vw,50px);margin:8px 0 14px}
-.fi>p{color:var(--muted)}
-.pack{margin-top:36px;border-top:1px solid var(--ink);padding-top:18px}
-.pack-h{font-family:var(--display);font-size:22px;margin-bottom:8px!important}
+.col-head .lead{color:var(--muted);margin-top:26px;max-width:30em}
+.pack{grid-column:8/13;align-self:end;border-top:1px solid var(--ink);padding-top:18px}
+.pack-h{font-family:var(--display);font-size:24px;margin-bottom:8px!important}
 .pack li{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--hair);font-size:15px}
 .pack li span:last-child{font-variant-numeric:tabular-nums;color:var(--muted)}
 .pack li span:last-child::before{content:"× "}
 .pack .cta{margin-top:18px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,3vw,44px) clamp(16px,2vw,28px)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(36px,4vw,56px) clamp(16px,2vw,28px)}
 .prod .im{background:var(--paper);overflow:hidden}
-.prod img{width:100%;aspect-ratio:1/1;object-fit:cover;transition:transform 1.2s var(--ease)}
+.prod img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform 1.2s var(--ease)}
 .prod:hover img{transform:scale(1.035)}
 .pi{padding-top:16px}
 .pi h4{font-size:28px;margin:4px 0 6px}
 .pi p{font-size:15px;color:var(--muted)}
-@media (max-width:980px){
-  .col-head>div,.col-head .lead,.feature figure,.fi{grid-column:1/13}
-  .grid{grid-template-columns:1fr 1fr}
-}
-@media (max-width:560px){.grid{grid-template-columns:1fr}}
+@media (max-width:980px){.col-head>div:first-child,.pack{grid-column:1/13}.grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.grid{grid-template-columns:1fr}.col-hero img{height:auto;aspect-ratio:4/3}}
 
 /* custom */
 .custom{padding:clamp(110px,14vw,180px) 0}
@@ -188,10 +195,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;
     <a class="mark" href="#top" aria-label="Teakline Jepara, home">Teakline<small>Jepara</small></a>
     <ul>
       <li><a href="#kalinyamat">Guest room</a></li>
-      <li><a href="#karimun">Villa living</a></li>
-      <li><a href="#bandengan">Pool terrace</a></li>
-      <li><a href="#process">Process</a></li>
-      <li><a href="#house">The house</a></li>
+      <li><a href="#karimun">Living</a></li>
+      <li><a href="#mantingan">Dining</a></li>
+      <li><a href="#bandengan">Pool</a></li>
+      <li><a href="#tahunan">Lobby</a></li>
+      <li><a href="#enquire">Contact</a></li>
     </ul>
     <a class="cta" href="#enquire">Enquire</a>
   </div>
@@ -199,23 +207,27 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;
 
 <main id="top">
   <section class="hero">
+    <img src="img/c/KR-hero.webp" alt="Karimun teak and rattan living room in an open villa pavilion" width="2000" height="1500" fetchpriority="high">
     <div class="wrap">
-      <h1 class="rv">Teak collections<br>for hotels <em>and villas.</em></h1>
-      <p class="rv">Three collections in solid teak and woven rattan, made in Jepara, Indonesia. Each is packaged per room, so you can furnish ten keys or a hundred from one list.</p>
+      <h1>Teak collections<br>for hotels <em>and villas.</em></h1>
+      <div class="hero-foot">
+        <p>{{N}} collections in solid teak and woven rattan, made in Jepara, Indonesia. Each one is packaged per room, so ten keys or a hundred come from one list.</p>
+        <small>Scroll to the collections</small>
+      </div>
     </div>
   </section>
 
-  <div class="wrap">
-    <div class="triptych">
-      <a href="#kalinyamat" class="rv"><img src="img/p/KL-01.webp" alt="Kalinyamat king bed with rattan cane headboard" width="900" height="900" fetchpriority="high"><span><b>Kalinyamat</b>Guest room</span></a>
-      <a href="#karimun" class="rv"><img src="img/p/KR-01.webp" alt="Karimun three-seat teak sofa with rattan sides" width="900" height="900"><span><b>Karimun</b>Villa living</span></a>
-      <a href="#bandengan" class="rv"><img src="img/p/BD-02.webp" alt="Bandengan teak canopy daybed" width="900" height="900"><span><b>Bandengan</b>Pool terrace</span></a>
-    </div>
-  </div>
-
   <section class="statement">
     <div class="wrap">
-      <p class="rv">One design language across the property. <span>The same teak, the same rattan weave and the same finish, from the guest room to the pool deck, produced and checked as one order.</span></p>
+      <p class="rv">One design language across the property. <span>The same teak, the same rattan and the same finish, from the guest room to the pool deck, produced and checked as one order.</span></p>
+    </div>
+  </section>
+
+  <section class="index" aria-label="Collections">
+    <div class="wrap">
+      <ul>
+<!--INDEX-->
+      </ul>
     </div>
   </section>
 
@@ -223,7 +235,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;
 
   <section class="custom" id="custom">
     <div class="wrap">
-      <h2 class="rv"><span class="idx">iv.</span><br>Fitted to your project.</h2>
+      <h2 class="rv"><span class="idx">{{IDX_CUSTOM}}</span><br>Fitted to your project.</h2>
       <dl class="rv">
         <dt>Sizes</dt><dd>Every piece can be resized to your room plans, from bed widths to desk lengths.</dd>
         <dt>Finish</dt><dd>Natural oil as standard. Darker stains, whitewash and lacquer on request, matched to a signed finish sample.</dd>
@@ -235,7 +247,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;
 
   <section class="process" id="process">
     <div class="wrap">
-      <h2 class="rv"><span class="idx">v.</span><br>From room list to sealed container.</h2>
+      <h2 class="rv"><span class="idx">{{IDX_PROCESS}}</span><br>From room list to sealed container.</h2>
       <ol class="steps rv">
         <li><span class="idx">01</span><h3>Room list</h3><p>Your room types, quantities, floor plans and opening date.</p></li>
         <li><span class="idx">02</span><h3>Quote</h3><p>Package price per room type, with drawings for any size changes.</p></li>
@@ -295,9 +307,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;
           <fieldset class="full">
             <legend class="legend">Collections of interest</legend>
             <div class="checks">
-              <label><input type="checkbox" name="collections" value="Kalinyamat"><span>Kalinyamat, guest room</span></label>
-              <label><input type="checkbox" name="collections" value="Karimun"><span>Karimun, villa living</span></label>
-              <label><input type="checkbox" name="collections" value="Bandengan"><span>Bandengan, pool terrace</span></label>
+<!--CHECKS-->
             </div>
           </fieldset>
           <label class="f full"><span>Anything else</span><textarea name="message" placeholder="Opening date, size changes, finish, links to floor plans."></textarea></label>
@@ -314,7 +324,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;
     <footer>
       <div class="wrap">
         <span>Teakline Jepara · Jepara, Central Java, Indonesia</span>
-        <span>Product images are design visualisations. Dimensions in cm, W × D × H.</span>
+        <span>Images are design visualisations of each collection. Dimensions in cm, W × D × H.</span>
       </div>
     </footer>
   </div>
