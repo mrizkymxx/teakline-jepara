@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teakline Jepara | Teak furniture collections for hotels and villas</title>
+<meta name="description" content="Teak and rattan furniture collections made in Jepara, Indonesia, for hotel guest rooms, villa living and dining rooms, pool terraces, lobbies and restaurants. Packaged per room, quoted per project.">
+<meta property="og:title" content="Teakline Jepara">
+<meta property="og:description" content="Teak furniture collections for hotels and villas, made in Jepara.">
+<meta property="og:image" content="https://teakline-jepara.pages.dev/img/c/KR-hero.webp">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F3EEE5">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Hanken+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#F3EEE5; --paper:#EDE7DC; --stone:#E5DDCF; --ink:#15120F; --ink-2:#2A251F; --muted:#6F665A; --hair:rgba(21,18,15,.14);
+  --bronze:#9C7A52; --on-dark:#EDE6D9; --on-dark-muted:#A39A8B; --hair-dark:rgba(237,230,217,.16);
+  --display:"Cormorant",Georgia,serif; --sans:"Hanken Grotesk",system-ui,sans-serif;
+  --wrap:1320px; --pad:clamp(20px,4vw,56px); --ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);font:300 17px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+h1,h2,h3,h4{font-family:var(--display);font-weight:300;margin:0;line-height:1.02;letter-spacing:-.015em;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+ul{list-style:none;margin:0;padding:0}
+:focus-visible{outline:1px solid currentColor;outline-offset:4px}
+.small{font-size:13px;letter-spacing:.02em;color:var(--muted)}
+.idx{font-family:var(--display);font-style:italic;font-size:20px;color:var(--bronze)}
+.code{font-size:12px;letter-spacing:.08em;color:var(--bronze)}
+.dim{font-variant-numeric:tabular-nums;color:var(--ink)!important}
+.cta{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:400;position:relative}
+.cta::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:1px;background:currentColor;transform-origin:left;transition:transform .5s var(--ease)}
+.cta:hover::after{transform:scaleX(.35)}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;border-radius:999px;background:var(--ink);color:var(--ivory);font:400 15px var(--sans);border:0;cursor:pointer;transition:background .3s}
+.pill:hover{background:var(--ink-2)}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(243,238,229,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--hair)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.mark{font-family:var(--display);font-size:24px;font-weight:400;letter-spacing:.32em;text-transform:uppercase;line-height:1}
+.mark small{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.42em;color:var(--muted);margin-top:4px}
+.nav ul{display:flex;gap:36px;font-size:14px}
+.nav ul a{color:var(--muted);transition:color .3s}
+.nav ul a:hover{color:var(--ink)}
+@media (max-width:900px){.nav ul{display:none}}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:620px;color:#F6F1E8;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);animation:settle 2.4s var(--ease) forwards}
+@keyframes settle{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,12,9,.38) 0%,rgba(15,12,9,0) 30%,rgba(15,12,9,0) 38%,rgba(15,12,9,.72) 100%)}
+.hero .wrap{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(40px,7vh,80px)}
+.hero h1{font-size:clamp(48px,7.4vw,118px)}
+.hero h1 em{color:#E3C9A2}
+.hero-foot{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-top:28px;flex-wrap:wrap}
+.hero-foot p{max-width:30em;font-size:clamp(16px,1.3vw,19px);color:rgba(246,241,232,.86)}
+.hero-foot small{font-size:13px;color:rgba(246,241,232,.7)}
+body:not(.scrolled) .nav:not(.solid){color:#F6F1E8}
+.nav:not(.solid) .mark small,.nav:not(.solid) ul a{color:rgba(246,241,232,.78)}
+@media (prefers-reduced-motion:reduce){.hero img{animation:none;transform:none}}
+
+.statement{padding:clamp(110px,14vw,180px) 0 clamp(60px,8vw,100px)}
+.statement p{font-family:var(--display);font-size:clamp(30px,3.6vw,52px);line-height:1.18;max-width:21em}
+.statement p span{color:var(--muted)}
+
+/* index */
+.index{padding-bottom:clamp(110px,14vw,180px)}
+.index ul{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(12px,1.4vw,20px)}
+.index a{display:block}
+.index .im{overflow:hidden;background:var(--paper);margin-bottom:14px}
+.index img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform 1.2s var(--ease)}
+.index a:hover img{transform:scale(1.04)}
+.index b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(24px,2vw,30px);line-height:1.1;margin-top:2px}
+.index small{font-size:14px;color:var(--muted)}
+@media (max-width:1000px){.index ul{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){.index ul{grid-template-columns:1fr 1fr}}
+
+/* collection */
+.col{padding:0 0 clamp(100px,12vw,160px)}
+.col:nth-of-type(odd){background:var(--stone)}
+.col-hero{margin:0;overflow:hidden}
+.col-hero img{width:100%;height:min(86vh,62vw);min-height:360px;object-fit:cover}
+.col-head{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding:clamp(56px,7vw,96px) 0 clamp(48px,6vw,80px)}
+.col-head>div:first-child{grid-column:1/7}
+.col-head .room{font-size:14px;color:var(--muted);margin-top:14px}
+.col-head h2{font-size:clamp(56px,8vw,120px);margin-top:4px}
+.col-head .lead{color:var(--muted);margin-top:26px;max-width:30em}
+.pack{grid-column:8/13;align-self:end;border-top:1px solid var(--ink);padding-top:18px}
+.pack-h{font-family:var(--display);font-size:24px;margin-bottom:8px!important}
+.pack li{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--hair);font-size:15px}
+.pack li span:last-child{font-variant-numeric:tabular-nums;color:var(--muted)}
+.pack li span:last-child::before{content:"× "}
+.pack .cta{margin-top:18px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(36px,4vw,56px) clamp(16px,2vw,28px)}
+.prod .im{background:var(--paper);overflow:hidden}
+.prod img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform 1.2s var(--ease)}
+.prod:hover img{transform:scale(1.035)}
+.pi{padding-top:16px}
+.pi h4{font-size:28px;margin:4px 0 6px}
+.pi p{font-size:15px;color:var(--muted)}
+@media (max-width:980px){.col-head>div:first-child,.pack{grid-column:1/13}.grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.grid{grid-template-columns:1fr}.col-hero img{height:auto;aspect-ratio:4/3}}
+
+/* custom */
+.custom{padding:clamp(110px,14vw,180px) 0}
+.custom .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.custom h2{grid-column:1/6;font-size:clamp(40px,4.6vw,68px);margin-top:18px}
+.custom dl{grid-column:7/13;margin:0}
+.custom dt{font-family:var(--display);font-size:26px;padding-top:20px;border-top:1px solid var(--hair)}
+.custom dd{margin:4px 0 22px;color:var(--muted)}
+@media (max-width:900px){.custom h2,.custom dl{grid-column:1/13}}
+
+/* process */
+.process{padding:0 0 clamp(110px,14vw,180px)}
+.process h2{font-size:clamp(40px,4.6vw,68px);margin:18px 0 56px;max-width:12em}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--ink)}
+.steps li{padding:28px 28px 0 0}
+.steps h3{font-size:28px;margin:10px 0 12px}
+.steps p{font-size:15px;color:var(--muted)}
+@media (max-width:1000px){.steps{grid-template-columns:1fr}.steps li{padding:22px 0;border-bottom:1px solid var(--hair);display:grid;grid-template-columns:56px 1fr 1.4fr;gap:16px;align-items:baseline}.steps h3{margin:0;font-size:26px}}
+@media (max-width:600px){.steps li{grid-template-columns:40px 1fr}.steps li p{grid-column:2}}
+
+/* dark */
+.dark{background:var(--ink);color:var(--on-dark)}
+.house{padding:clamp(110px,14vw,180px) 0 clamp(80px,10vw,140px)}
+.house .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.house .who{grid-column:1/6}
+.house .who img{width:132px;height:132px;border-radius:50%;object-fit:cover}
+.house h2{font-size:clamp(40px,4.6vw,68px);margin-top:32px}
+.house .body{grid-column:7/13}
+.house .body p{color:var(--on-dark-muted);font-size:18px}
+.house .body p+p{margin-top:18px}
+.facts{margin-top:44px;font-size:15px}
+.facts li{display:flex;justify-content:space-between;gap:24px;padding:16px 0;border-top:1px solid var(--hair-dark)}
+.facts li span:first-child{color:var(--on-dark-muted)}
+@media (max-width:900px){.house .who,.house .body{grid-column:1/13}}
+
+.enquire{padding:0 0 clamp(110px,14vw,180px)}
+.enquire .wrap{border-top:1px solid var(--hair-dark);padding-top:clamp(80px,10vw,140px);display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.enquire .intro{grid-column:1/6}
+.enquire h2{font-size:clamp(48px,6vw,92px)}
+.enquire h2 em{color:#C9A77E}
+.enquire .intro p{color:var(--on-dark-muted);margin-top:28px;max-width:24em}
+.enquire .direct{margin-top:40px;font-size:15px;line-height:2.1}
+.enquire .direct a{border-bottom:1px solid var(--hair-dark);padding-bottom:2px}
+.enquire .direct a:hover{border-color:var(--on-dark)}
+form{grid-column:7/13;display:grid;grid-template-columns:1fr 1fr;gap:8px 32px}
+form .full{grid-column:1/-1}
+.f{display:block;position:relative;padding-top:22px}
+.f>span,.legend{font-size:12px;letter-spacing:.04em;color:var(--on-dark-muted)}
+.f>span{position:absolute;top:0;left:0}
+.f input,.f select,.f textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--hair-dark);border-radius:0;color:var(--on-dark);font:300 17px var(--sans);padding:10px 0 14px;min-height:48px;-webkit-appearance:none;appearance:none}
+.f select{background-image:linear-gradient(45deg,transparent 50%,#A39A8B 50%),linear-gradient(135deg,#A39A8B 50%,transparent 50%);background-position:calc(100% - 10px) 22px,calc(100% - 5px) 22px;background-size:5px 5px;background-repeat:no-repeat}
+.f select option{color:var(--ink)}
+.f textarea{min-height:110px;resize:vertical}
+.f input::placeholder,.f textarea::placeholder{color:#5E574D}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--on-dark)}
+fieldset{border:0;margin:0;padding:22px 0 6px;border-bottom:1px solid var(--hair-dark)}
+.checks{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.checks label{cursor:pointer}
+.checks input{position:absolute;opacity:0;width:1px;height:1px}
+.checks span{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border:1px solid var(--hair-dark);border-radius:999px;font-size:15px;transition:background .25s,color .25s,border-color .25s}
+.checks input:checked+span{background:var(--on-dark);color:var(--ink);border-color:var(--on-dark)}
+.checks input:focus-visible+span{outline:1px solid var(--on-dark);outline-offset:3px}
+.hp{position:absolute;left:-9999px}
+.send{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:28px}
+.dark .pill{background:var(--on-dark);color:var(--ink)}
+.dark .pill:hover{background:#fff}
+.dark .pill[disabled]{opacity:.55;cursor:wait}
+.status{font-size:15px;min-height:1.7em}
+.status.ok{color:#B8D4B0}.status.err{color:#E6A898}
+.status a{border-bottom:1px solid}
+.privacy{font-size:13px;color:#7D7466;margin-top:20px}
+@media (max-width:900px){.enquire .intro,form{grid-column:1/13}form{grid-template-columns:1fr;margin-top:24px}}
+footer{padding:36px 0 44px;border-top:1px solid var(--hair-dark)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:13px;color:#7D7466}
+
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Teakline Jepara, home">Teakline<small>Jepara</small></a>
+    <ul>
+      <li><a href="#kalinyamat">Guest room</a></li>
+      <li><a href="#karimun">Living</a></li>
+      <li><a href="#mantingan">Dining</a></li>
+      <li><a href="#bandengan">Pool</a></li>
+      <li><a href="#tahunan">Lobby</a></li>
+      <li><a href="#enquire">Contact</a></li>
+    </ul>
+    <a class="cta" href="#enquire">Enquire</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <img src="img/c/KR-hero.webp" alt="Karimun teak and rattan living room in an open villa pavilion" width="2000" height="1500" fetchpriority="high">
+    <div class="wrap">
+      <h1>Teak collections<br>for hotels <em>and villas.</em></h1>
+      <div class="hero-foot">
+        <p>Five collections in solid teak and woven rattan, made in Jepara, Indonesia. Each one is packaged per room, so ten keys or a hundred come from one list.</p>
+        <small>Scroll to the collections</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="statement">
+    <div class="wrap">
+      <p class="rv">One design language across the property. <span>The same teak, the same rattan and the same finish, from the guest room to the pool deck, produced and checked as one order.</span></p>
+    </div>
+  </section>
+
+  <section class="index" aria-label="Collections">
+    <div class="wrap">
+      <ul>
+<li class="rv"><a href="#kalinyamat"><div class="im"><img src="img/c/KL-hero-sm.webp" alt="Kalinyamat collection" width="800" height="600" loading="lazy"></div><span class="idx">i.</span><b>Kalinyamat</b><small>Hotel guest room</small></a></li>
+<li class="rv"><a href="#karimun"><div class="im"><img src="img/c/KR-hero-sm.webp" alt="Karimun collection" width="800" height="600" loading="lazy"></div><span class="idx">ii.</span><b>Karimun</b><small>Villa living room</small></a></li>
+<li class="rv"><a href="#mantingan"><div class="im"><img src="img/c/MT-hero-sm.webp" alt="Mantingan collection" width="800" height="600" loading="lazy"></div><span class="idx">iii.</span><b>Mantingan</b><small>Villa dining room</small></a></li>
+<li class="rv"><a href="#bandengan"><div class="im"><img src="img/c/BD-hero-sm.webp" alt="Bandengan collection" width="800" height="600" loading="lazy"></div><span class="idx">iv.</span><b>Bandengan</b><small>Pool and terrace</small></a></li>
+<li class="rv"><a href="#tahunan"><div class="im"><img src="img/c/TH-hero-sm.webp" alt="Tahunan collection" width="800" height="600" loading="lazy"></div><span class="idx">v.</span><b>Tahunan</b><small>Lobby and restaurant</small></a></li>
+      </ul>
+    </div>
+  </section>
+
+
+  <section class="col" id="kalinyamat" aria-labelledby="kalinyamat-h">
+    <figure class="col-hero rv"><img src="img/c/KL-hero.webp" alt="Kalinyamat collection furnishing a hotel guest room" width="2000" height="1500" loading="lazy"></figure>
+    <div class="wrap">
+      <div class="col-head">
+        <div class="rv">
+          <span class="idx">i.</span>
+          <p class="room">Hotel guest room</p>
+          <h2 id="kalinyamat-h">Kalinyamat</h2>
+          <p class="lead">Everything one hotel key needs. Slim tapered legs and open rattan cane keep the room light, and the cane repeats on every piece so forty rooms read as one design.</p>
+        </div>
+        <div class="pack rv">
+          <p class="pack-h">One guest room, 7 pieces</p>
+          <ul><li><span>King bed</span><span>1</span></li><li><span>Nightstand</span><span>2</span></li><li><span>Writing desk and chair</span><span>1</span></li><li><span>Lounge chair</span><span>1</span></li><li><span>Luggage bench</span><span>1</span></li><li><span>Wardrobe</span><span>1</span></li></ul>
+          <a class="cta" href="#enquire" data-col="Kalinyamat">Quote this package</a>
+        </div>
+      </div>
+      <ul class="grid">
+        <li class="prod rv">
+            <div class="im"><img src="img/c/KL-01.webp" alt="Kalinyamat king bed in teak, in a hotel guest room" width="1200" height="900" loading="lazy"></div>
+            <div class="pi"><span class="code">KL-01</span><h4>King bed</h4><p>Teak, slatted headboard with cane panel. Fits 200 × 200 mattress</p><p class="dim">210 × 225 × 110 cm</p></div>
+          </li>
+<li class="prod rv">
+            <div class="im"><img src="img/c/KL-02.webp" alt="Kalinyamat nightstand in teak, in a hotel guest room" width="1200" height="900" loading="lazy"></div>
+            <div class="pi"><span class="code">KL-02</span><h4>Nightstand</h4><p>Teak, cane drawer front, open shelf</p><p class="dim">55 × 42 × 55 cm · × 2</p></div>
+          </li>
+<li class="prod rv">
+            <div class="im"><img src="img/c/KL-03.webp" alt="Kalinyamat writing desk and chair in teak, in a hotel guest room" width="1200" height="900" loading="lazy"></div>
+            <div class="pi"><span class="code">KL-03</span><h4>Writing desk and chair</h4><p>Teak desk with slim drawer, cane-back chair</p><p class="dim">130 × 60 × 76 cm</p></div>
+          </li>
+<li class="prod rv">
+            <div class="im"><img src="img/c/KL-04.webp" alt="Kalinyamat lounge chair in teak, in a hotel guest room" width="1200" height="900" loading="lazy"></div>
+            <div class="pi"><span class="code">KL-04</span><h4>Lounge chair</h4><p>Teak, cane back and sides, linen cushion</p><p class="dim">72 × 80 × 75 cm</p></div>
+          </li>
+<li class="prod rv">
+            <div class="im"><img src="img/c/KL-05.webp" alt="Kalinyamat luggage bench in teak, in a hotel guest room" width="1200" height="900" loading="lazy"></div>
+            <div class="pi"><span class="code">KL-05</span><h4>Luggage bench</h4><p>Teak slatted top, cane sides</p><p class="dim">100 × 50 × 45 cm</p></div>
+          </li>
+<li class="prod rv">
+            <div class="im"><img src="img/c/KL-06.webp" alt="Kalinyamat wardrobe in teak, in a hotel guest room" width="1200" height="900" loading="lazy"></div>
+            <div class="pi"><span class="code">KL-06</span><h4>Wardrobe</h4><p>Teak, two cane-panel doors</p><p class="dim">120 × 60 × 200 cm</p></div>
+          </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="col" id="karimun" aria-labelledby="karimun-h">
+    <figure class="col-hero rv"><img src="img/c/KR-hero.webp" alt="Karimun collection furnishing a villa living room" width="2000" height="1500" loading="lazy"></figure>
+    <div class="wrap">
+      <div class="col-head">
+        <div class="rv">
+          <span class="idx">ii.</span>
+          <p class="room">Villa living room</p>
+          <h2 id="karimun-h">Karimun</h2>
+          <p class="lead">Low, wide pieces for open living pavilions. Thick rounded teak frames, rattan basket weave and deep oatmeal linen cushions.</p>
+        </div>
+        <div class="pack rv">
+          <p class="pack-h">One villa living room, 7 pieces</p>
+          <ul><li><span>Three-seat sofa</span><span>1</span></li><li><span>Armchair</span><span>2</span></li><li><span>Coffee table</span><span>1</span></li><li><span>Side table</span><span>1</span></li><li><span>Console table</span><span>1</span></li><li><span>Media cabinet</span><span>1</span></li></ul>
+          <a class="cta" href="#enquire" data-col="Karimun">Quote this package</a>
+        </div>
+      </div>
+      <ul class="grid">
+        <li class="prod rv">
+            <div class="im"><img src="img/c/KR-01.webp" alt="Karimun three-seat sofa in teak, in a villa living room" width="1200" height="900" loading="lazy"></div>
+            <div class="pi"><span class="code">KR-01</span><h4>Three-seat sofa</h4><p>Teak frame, rattan sides, linen cushions</p><p class="dim">230 × 92 × 72 cm</p></div>
+          </li>
+<li class="prod rv">
+            <div class="im"><img src="img/c/KR-02.webp" alt="Karimun armchair in teak, in a villa living room" width="1200" height="900" loading="lazy"></div>
+            <div class="pi"><span class="code">KR-02</span><h4>Armchair</h4><p>Teak frame, rattan sides, linen cushions</p><p class="dim">95 × 92 × 72 cm · × 2</p></div>
+          </li>
+<li class="prod rv">
+            <div class="im"><img src="img/c/KR-03.webp" alt="Karimun coffee table in teak, in a villa living room" width="1200" height="900" loading="lazy"></div>
+            <div class="pi"><span class="code">KR-03</span><h4>Coffee table</h4><p>Solid teak top, rattan lower shelf</p><p class="dim">120 × 70 × 38 cm</p></div>
+          </li>
+<li class="prod rv">
+            <div class="im"><img src="img/c/KR-04.webp" alt="Karimun side table in teak, in a villa living room" width="1200" height="900" loading="lazy"></div>
+            <div class="pi"><span class="code">KR-04</span><h4>Side table</h4><p>Teak top on a rattan drum base</p><p class="dim">Ø 50 × 50 cm</p></div>
+          </li>
+<li class="prod rv">
+            <div class="im"><img src="img/c/KR-05.webp" alt="Karimun console table in teak, in a villa living room" width="1200" height="900" loading="lazy"></div>
+            <div class="pi"><span class="code">KR-05</span><h4>Console table</h4><p>Teak top, rattan lower shelf</p><p class="dim">180 × 40 × 78 cm</p></div>
+          </li>
+<li class="prod rv">
+            <div class="im"><img src="img/c/KR-06.webp" alt="Karimun media cabinet in teak, in a villa living room" width="1200" height="900" loading="lazy"></div>
+            <div class="pi"><span class="code">KR-06</span><h4>Media cabinet</h4><p>Teak case, four rattan-weave doors</p><p class="dim">200 × 48 × 60 cm</p></div>
+          </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="col" id="mantingan" aria-labelledby="mantingan-h">
+    <figure class="col-hero rv"><img src="img/c/MT-hero.webp" alt="Mantingan collection furnishing a villa dining room" width="2000" height="1500" loading="lazy"></figure>
+    <div class="wrap">
+      <div class="col-head">
+        <div class="rv">
+          <span class="idx">iii.</span>
+          <p class="room">Villa dining room</p>
+          <h2 id="mantingan-h">Mantingan</h2>
+          <p class="lead">Thick plank tops, chamfered legs and woven rattan seats, sized for long dinners and daily use. Named after the carving village outside Jepara.</p>
+        </div>
+        <div class="pack rv">
+          <p class="pack-h">One dining room for eight, 14 pieces</p>
+          <ul><li><span>Dining table</span><span>1</span></li><li><span>Dining chair</span><span>6</span></li><li><span>Carver chair</span><span>2</span></li><li><span>Dining bench</span><span>1</span></li><li><span>Sideboard</span><span>1</span></li><li><span>Bar stool</span><span>3</span></li></ul>
+          <a class="cta" href="#enquire" data-col="Mantingan">Quote this package</a>
+        </div>
+      </div>
+      <ul class="grid">
+        <li class="prod rv">
+            <div class="im"><img src="img/c/MT-01.webp" alt="Mantingan dining table in teak, in a villa dining room" width="1200" height="900" loading="lazy"></div>
+            <div class="pi"><span class="code">MT-01</span><h4>Dining table</h4><p>Solid teak plank top, chamfered legs</p><p class="dim">240 × 100 × 76 cm</p></div>
+          </li>
+<li class="prod rv">
+            <div class="im"><img src="img/c/MT-02.webp" alt="Mantingan dining chair in teak, in a villa dining room" width="1200" height="900" loading="lazy"></div>
+            <div class="pi"><span class="code">MT-02</span><h4>Dining chair</h4><p>Teak frame, woven rattan seat and back</p><p class="dim">50 × 56 × 82 cm · × 6</p></div>
+          </li>
+<li class="prod rv">
+            <div class="im"><img src="img/c/MT-03.webp" alt="Mantingan carver chair in teak, in a villa dining room" width="1200" height="900" loading="lazy"></div>
+            <div class="pi"><span class="code">MT-03</span><h4>Carver chair</h4><p>Teak frame with arms, woven rattan seat and back</p><p class="dim">58 × 58 × 82 cm · × 2</p></div>
+          </li>
+<li class="prod rv">
+            <div class="im"><img src="img/c/MT-04.webp" alt="Mantingan dining bench in teak, in a villa dining room" width="1200" height="900" loading="lazy"></div>
+            <div class="pi"><span class="code">MT-04</span><h4>Dining bench</h4><p>Solid teak top, chamfered legs</p><p class="dim">180 × 40 × 45 cm</p></div>
+          </li>
+<li class="prod rv">
+            <div class="im"><img src="img/c/MT-05.webp" alt="Mantingan sideboard in teak, in a villa dining room" width="1200" height="900" loading="lazy"></div>
+            <div class="pi"><span class="code">MT-05</span><h4>Sideboard</h4><p>Teak case, four rattan-panel doors</p><p class="dim">200 × 48 × 80 cm</p></div>
+          </li>
+<li class="prod rv">
+            <div class="im"><img src="img/c/MT-06.webp" alt="Mantingan bar stool in teak, in a villa dining room" width="1200" height="900" loading="lazy"></div>
+            <div class="pi"><span class="code">MT-06</span><h4>Bar stool</h4><p>Teak frame with footrest, woven rattan seat</p><p class="dim">Seat height 75 cm · × 3</p></div>
+          </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="col" id="bandengan" aria-labelledby="bandengan-h">
+    <figure class="col-hero rv"><img src="img/c/BD-hero.webp" alt="Bandengan collection furnishing a pool and terrace" width="2000" height="1500" loading="lazy"></figure>
+    <div class="wrap">
+      <div class="col-head">
+        <div class="rv">
+          <span class="idx">iv.</span>
+          <p class="room">Pool and terrace</p>
+          <h2 id="bandengan-h">Bandengan</h2>
+          <p class="lead">Grade-A teak for sun, salt and rain, with rounded slats and off-white outdoor canvas. Named after the beach north of Jepara.</p>
+        </div>
+        <div class="pack rv">
+          <p class="pack-h">One villa pool terrace, 13 pieces</p>
+          <ul><li><span>Sun lounger</span><span>2</span></li><li><span>Canopy daybed</span><span>1</span></li><li><span>Outdoor dining table</span><span>1</span></li><li><span>Outdoor armchair</span><span>6</span></li><li><span>Outdoor sofa</span><span>1</span></li><li><span>Side table</span><span>2</span></li></ul>
+          <a class="cta" href="#enquire" data-col="Bandengan">Quote this package</a>
+        </div>
+      </div>
+      <ul class="grid">
+        <li class="prod rv">
+            <div class="im"><img src="img/c/BD-01.webp" alt="Bandengan sun lounger in teak, in a pool and terrace" width="1200" height="900" loading="lazy"></div>
+            <div class="pi"><span class="code">BD-01</span><h4>Sun lounger</h4><p>Teak slats, adjustable back, wheels</p><p class="dim">200 × 72 × 35 cm · × 2</p></div>
+          </li>
+<li class="prod rv">
+            <div class="im"><img src="img/c/BD-02.webp" alt="Bandengan canopy daybed in teak, in a pool and terrace" width="1200" height="900" loading="lazy"></div>
+            <div class="pi"><span class="code">BD-02</span><h4>Canopy daybed</h4><p>Teak frame and slatted canopy, canvas mattress</p><p class="dim">210 × 210 × 220 cm</p></div>
+          </li>
+<li class="prod rv">
+            <div class="im"><img src="img/c/BD-03.webp" alt="Bandengan outdoor dining table in teak, in a pool and terrace" width="1200" height="900" loading="lazy"></div>
+            <div class="pi"><span class="code">BD-03</span><h4>Outdoor dining table</h4><p>Teak slatted top, square legs</p><p class="dim">200 × 100 × 75 cm</p></div>
+          </li>
+<li class="prod rv">
+            <div class="im"><img src="img/c/BD-04.webp" alt="Bandengan outdoor armchair in teak, in a pool and terrace" width="1200" height="900" loading="lazy"></div>
+            <div class="pi"><span class="code">BD-04</span><h4>Outdoor armchair</h4><p>Teak slats, canvas seat pad</p><p class="dim">60 × 62 × 85 cm · × 6</p></div>
+          </li>
+<li class="prod rv">
+            <div class="im"><img src="img/c/BD-05.webp" alt="Bandengan outdoor sofa in teak, in a pool and terrace" width="1200" height="900" loading="lazy"></div>
+            <div class="pi"><span class="code">BD-05</span><h4>Outdoor sofa</h4><p>Teak slatted frame, canvas cushions</p><p class="dim">210 × 85 × 70 cm</p></div>
+          </li>
+<li class="prod rv">
+            <div class="im"><img src="img/c/BD-06.webp" alt="Bandengan side table in teak, in a pool and terrace" width="1200" height="900" loading="lazy"></div>
+            <div class="pi"><span class="code">BD-06</span><h4>Side table</h4><p>Teak slatted top</p><p class="dim">50 × 50 × 45 cm · × 2</p></div>
+          </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="col" id="tahunan" aria-labelledby="tahunan-h">
+    <figure class="col-hero rv"><img src="img/c/TH-hero.webp" alt="Tahunan collection furnishing a lobby and restaurant" width="2000" height="1500" loading="lazy"></figure>
+    <div class="wrap">
+      <div class="col-head">
+        <div class="rv">
+          <span class="idx">v.</span>
+          <p class="room">Lobby and restaurant</p>
+          <h2 id="tahunan-h">Tahunan</h2>
+          <p class="lead">Contract-grade teak with woven rattan backs and cognac leather, built for heavy daily use in lobbies, lounges and restaurants.</p>
+        </div>
+        <div class="pack rv">
+          <p class="pack-h">One lobby lounge set, 11 pieces</p>
+          <ul><li><span>Lobby lounge chair</span><span>4</span></li><li><span>Lobby coffee table</span><span>1</span></li><li><span>Banquette</span><span>1</span></li><li><span>Restaurant chair</span><span>4</span></li><li><span>Reception desk</span><span>1</span></li></ul>
+          <a class="cta" href="#enquire" data-col="Tahunan">Quote this package</a>
+        </div>
+      </div>
+      <ul class="grid">
+        <li class="prod rv">
+            <div class="im"><img src="img/c/TH-04.webp" alt="Tahunan lobby lounge chair in teak, in a lobby and restaurant" width="1200" height="900" loading="lazy"></div>
+            <div class="pi"><span class="code">TH-04</span><h4>Lobby lounge chair</h4><p>Teak frame, cognac leather, rattan sides</p><p class="dim">80 × 82 × 76 cm · × 4</p></div>
+          </li>
+<li class="prod rv">
+            <div class="im"><img src="img/c/TH-05.webp" alt="Tahunan lobby coffee table in teak, in a lobby and restaurant" width="1200" height="900" loading="lazy"></div>
+            <div class="pi"><span class="code">TH-05</span><h4>Lobby coffee table</h4><p>Solid teak top, rattan-wrapped base</p><p class="dim">Ø 110 × 40 cm</p></div>
+          </li>
+<li class="prod rv">
+            <div class="im"><img src="img/c/TH-03.webp" alt="Tahunan banquette in teak, in a lobby and restaurant" width="1200" height="900" loading="lazy"></div>
+            <div class="pi"><span class="code">TH-03</span><h4>Banquette</h4><p>Teak base, cognac leather seat, rattan back</p><p class="dim">240 × 65 × 90 cm</p></div>
+          </li>
+<li class="prod rv">
+            <div class="im"><img src="img/c/TH-01.webp" alt="Tahunan restaurant chair in teak, in a lobby and restaurant" width="1200" height="900" loading="lazy"></div>
+            <div class="pi"><span class="code">TH-01</span><h4>Restaurant chair</h4><p>Teak frame, rattan back, leather seat</p><p class="dim">48 × 54 × 80 cm · × 4</p></div>
+          </li>
+<li class="prod rv">
+            <div class="im"><img src="img/c/TH-06.webp" alt="Tahunan reception desk in teak, in a lobby and restaurant" width="1200" height="900" loading="lazy"></div>
+            <div class="pi"><span class="code">TH-06</span><h4>Reception desk</h4><p>Vertical teak slat front, solid teak counter</p><p class="dim">300 × 80 × 110 cm</p></div>
+          </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="custom" id="custom">
+    <div class="wrap">
+      <h2 class="rv"><span class="idx">vi.</span><br>Fitted to your project.</h2>
+      <dl class="rv">
+        <dt>Sizes</dt><dd>Every piece can be resized to your room plans, from bed widths to desk lengths.</dd>
+        <dt>Finish</dt><dd>Natural oil as standard. Darker stains, whitewash and lacquer on request, matched to a signed finish sample.</dd>
+        <dt>Fabric</dt><dd>Our oatmeal linen and outdoor canvas, or your own fabric supplied to us.</dd>
+        <dt>Packages</dt><dd>Mix pieces across collections. We quote per room type and per container.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="process" id="process">
+    <div class="wrap">
+      <h2 class="rv"><span class="idx">vii.</span><br>From room list to sealed container.</h2>
+      <ol class="steps rv">
+        <li><span class="idx">01</span><h3>Room list</h3><p>Your room types, quantities, floor plans and opening date.</p></li>
+        <li><span class="idx">02</span><h3>Quote</h3><p>Package price per room type, with drawings for any size changes.</p></li>
+        <li><span class="idx">03</span><h3>Sample</h3><p>One finished sample room set for approval, by photo, video or shipment.</p></li>
+        <li><span class="idx">04</span><h3>Production</h3><p>Kiln-dried timber, moisture checks, inspection against the approved sample.</p></li>
+        <li><span class="idx">05</span><h3>Export</h3><p>Packed and labelled by room, loaded at Tanjung Emas, Semarang.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="dark">
+    <section class="house" id="house">
+      <div class="wrap">
+        <div class="who rv">
+          <img src="img/rizky.webp" alt="Portrait of Muhammad Rizky" width="360" height="360" loading="lazy">
+          <h2>One contact,<br>from room list<br>to container.</h2>
+        </div>
+        <div class="body rv">
+          <p>Teakline Jepara is run by Muhammad Rizky, with a background in furniture costing and supply chain. I coordinate the Jepara workshops, finishing, inspections and the forwarder for every order.</p>
+          <p>You deal with me directly, in English, from the first room list to the loaded container.</p>
+          <ul class="facts">
+            <li><span>Based in</span><span>Jepara, Central Java, Indonesia</span></li>
+            <li><span>Port</span><span>Tanjung Emas, Semarang</span></li>
+            <li><span>Terms</span><span>FOB, or CIF on request</span></li>
+            <li><span>Languages</span><span>English, Indonesian</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="enquire" id="enquire">
+      <div class="wrap">
+        <div class="intro rv">
+          <h2>Tell us about<br><em>your property.</em></h2>
+          <p>Send your room types and quantities. Within two working days you get a package quote or our questions.</p>
+          <p class="direct">
+            <a href="mailto:muhamrizky00@gmail.com">muhamrizky00@gmail.com</a><br>
+            <a href="https://wa.me/6281393177004" rel="noopener">WhatsApp +62 813 9317 7004</a>
+          </p>
+        </div>
+        <form id="quote" novalidate class="rv">
+          <label class="f"><span>Name</span><input name="name" autocomplete="name" required placeholder="Your name"></label>
+          <label class="f"><span>Company</span><input name="company" autocomplete="organization" placeholder="Hotel, developer or studio"></label>
+          <label class="f"><span>Email</span><input name="email" type="email" autocomplete="email" required placeholder="email@example.com"></label>
+          <label class="f"><span>Project location</span><input name="country" placeholder="City, country"></label>
+          <label class="f"><span>Project type</span>
+            <select name="buyer_type">
+              <option value="">Select one</option>
+              <option>New hotel</option>
+              <option>Hotel renovation</option>
+              <option>Villa or private residence</option>
+              <option>Interior design studio</option>
+              <option>Importer or retailer</option>
+            </select>
+          </label>
+          <label class="f"><span>Rooms or villas</span><input name="quantity" placeholder="e.g. 40 keys, 6 villas"></label>
+          <fieldset class="full">
+            <legend class="legend">Collections of interest</legend>
+            <div class="checks">
+<label><input type="checkbox" name="collections" value="Kalinyamat"><span>Kalinyamat, hotel guest room</span></label>
+<label><input type="checkbox" name="collections" value="Karimun"><span>Karimun, villa living room</span></label>
+<label><input type="checkbox" name="collections" value="Mantingan"><span>Mantingan, villa dining room</span></label>
+<label><input type="checkbox" name="collections" value="Bandengan"><span>Bandengan, pool and terrace</span></label>
+<label><input type="checkbox" name="collections" value="Tahunan"><span>Tahunan, lobby and restaurant</span></label>
+            </div>
+          </fieldset>
+          <label class="f full"><span>Anything else</span><textarea name="message" placeholder="Opening date, size changes, finish, links to floor plans."></textarea></label>
+          <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="full send">
+            <button class="pill" type="submit">Request a package quote</button>
+            <p class="status" id="status" role="status" aria-live="polite"></p>
+          </div>
+          <p class="full privacy">We use your details only to answer this request. No mailing list, no sharing.</p>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <span>Teakline Jepara · Jepara, Central Java, Indonesia</span>
+        <span>Images are design visualisations of each collection. Dimensions in cm, W × D × H.</span>
+      </div>
+    </footer>
+  </div>
+</main>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  function onScroll(){nav.classList.toggle('solid',scrollY>24)}
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(el){io.observe(el)});
+  } else els.forEach(function(el){el.classList.add('in')});
+
+  var form=document.getElementById('quote'), status=document.getElementById('status'), TO='muhamrizky00@gmail.com';
+  document.querySelectorAll('[data-col]').forEach(function(a){
+    a.addEventListener('click',function(){
+      var c=form.querySelector('input[value="'+a.dataset.col+'"]'); if(c) c.checked=true;
+    });
+  });
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    status.className='status'; status.textContent='';
+    var bad=[].slice.call(form.querySelectorAll('[required]')).filter(function(el){return !el.value.trim()||(el.type==='email'&&!/^\S+@\S+\.\S+$/.test(el.value))});
+    if(bad.length){status.className='status err';status.textContent='Please add your name and a valid email.';bad[0].focus();return}
+    if(form._honey.value)return;
+    var data={};new FormData(form).forEach(function(v,k){if(k==='_honey')return;data[k]=data[k]?data[k]+', '+v:v});
+    if(!data.message) data.message='(no message)';
+    var btn=form.querySelector('button'),label=btn.textContent;btn.disabled=true;btn.textContent='Sending...';
+    fetch('/api/quote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+      .then(function(r){return r.json().then(function(j){if(!r.ok||!j.ok)throw new Error(j.error||r.status)})})
+      .then(function(){form.reset();status.className='status ok';status.textContent='Thank you. Your request is in. We reply within two working days.'})
+      .catch(function(){
+        var body=Object.keys(data).map(function(k){return k+': '+data[k]}).join('\n');
+        status.className='status err';
+        status.innerHTML='The form could not send. <a href="mailto:'+TO+'?subject='+encodeURIComponent('Teakline package quote')+'&body='+encodeURIComponent(body)+'">Send it by email instead</a>.';
+      })
+      .then(function(){btn.disabled=false;btn.textContent=label});
+  });
+})();
+</script>
+</body>
+</html>
