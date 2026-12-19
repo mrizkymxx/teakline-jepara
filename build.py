@@ -426,7 +426,7 @@ def enquire():
 <script src="/assets/enquire.js?v=3" defer></script>
 '''
     return (head("Enquire | Teakline Jepara", "Send your project details for a package quote on Teakline Jepara teak furniture.",
-                 "/enquire", "/img/c/KL-hero.webp").replace("</head>", '<link rel="stylesheet" href="/assets/enquire.css?v=4">\n</head>')
+                 "/enquire", "/img/c/KL-hero.webp").replace("</head>", '<link rel="stylesheet" href="/assets/enquire.css?v=5">\n</head>')
             + header(over=False) + body + footer())
 
 
