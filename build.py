@@ -94,7 +94,7 @@ def head(title, desc, path, og):
 <meta name="theme-color" content="#191512">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 {FONTS}
-<link rel="stylesheet" href="/assets/site.css?v=9">
+<link rel="stylesheet" href="/assets/site.css?v=10">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -135,7 +135,7 @@ def footer():
     <div class="base"><span>© 2026 Teakline Jepara</span><span>Images are design visualisations of each collection. Dimensions in cm, W × D × H.</span></div>
   </div>
 </footer>
-<script src="/assets/site.js?v=9" defer></script>
+<script src="/assets/site.js?v=10" defer></script>
 </body>
 </html>'''
 
@@ -350,38 +350,83 @@ def collection(i):
 
 
 # ---------- enquire ----------
+import json
+
+def chips(name, opts, kind="radio", other=None):
+    out = "".join(f'<label class="chip"><input type="{kind}" name="{name}" value="{e(o)}"><span>{e(o)}</span></label>' for o in opts)
+    if other:
+        out += f'<label class="chip"><input type="{kind}" name="{name}" value="__other" data-other="{name}_other"><span>Other</span></label>'
+    html_ = f'<div class="chips">{out}</div>'
+    if other:
+        html_ += f'<input class="in other-in" name="{name}_other" placeholder="{e(other)}" aria-label="Other, please describe" hidden>'
+    return html_
+
+
+def fld(name, label, ph="", typ="text", req=False, auto="", area=False, cls=""):
+    star = ' <i aria-hidden="true">*</i>' if req else ""
+    attrs = f' name="{name}" id="f-{name}" placeholder="{e(ph)}"' + (" required" if req else "") + (f' autocomplete="{auto}"' if auto else "")
+    ctl = f'<textarea class="in"{attrs}></textarea>' if area else f'<input class="in" type="{typ}"{attrs}>'
+    return f'<div class="fld {cls}"><label class="label muted" for="f-{name}">{label}{star}</label>{ctl}</div>'
+
+
+def combo(name, src, label, ph, auto="off"):
+    return (f'<div class="fld"><label class="label muted" for="f-{name}">{label}</label>'
+            f'<div class="cb" data-src="{src}"><input id="f-{name}" name="{name}" placeholder="{e(ph)}" autocomplete="{auto}">'
+            f'<button class="cb-t" type="button" tabindex="-1" aria-label="Show options"></button></div></div>')
+
+
+def blk(n, title, hint, body):
+    return (f'<section class="blk"><div class="blk-h"><span class="num">{n:02d}</span><h2>{title}</h2>'
+            f'{f"<p>{hint}</p>" if hint else ""}</div><div class="blk-b">{body}</div></section>')
+
+
 def enquire():
-    checks = "".join(f'<label><input type="checkbox" name="collections" value="{e(c["name"])}"><span>{e(c["name"])} · {e(c["room"].lower())}</span></label>' for c in COLLECTIONS)
-    body = f'''<main id="main" class="enq">
-  <div class="pic">{img("/img/c/KL-hero.webp", "Kalinyamat hotel guest room in teak and rattan cane", 2000, 1500, lazy=False)}</div>
-  <div class="body">
-    <p class="label muted">Enquire</p>
-    <h1 class="display" style="margin-top:14px">Tell us about<br><em>your property.</em></h1>
-    <p class="intro-p">Send your room types and quantities. Within two working days you receive a package quote per room, or our questions.</p>
-    <div class="direct">
-      <div><span class="label muted">Email</span><a href="mailto:{EMAIL}">{EMAIL}</a></div>
-      <div><span class="label muted">WhatsApp</span><a href="https://wa.me/{WA_NUM}" rel="noopener">{WA_TXT}</a></div>
-    </div>
-    <form id="quote" novalidate>
-      <label class="f"><span class="label muted">Name</span><input name="name" autocomplete="name" required placeholder="Your name"></label>
-      <label class="f"><span class="label muted">Company</span><input name="company" autocomplete="organization" placeholder="Hotel, developer or studio"></label>
-      <label class="f"><span class="label muted">Email</span><input name="email" type="email" autocomplete="email" required placeholder="email@example.com"></label>
-      <label class="f"><span class="label muted">Project location</span><input name="country" placeholder="City, country"></label>
-      <label class="f"><span class="label muted">Project type</span>
-        <select name="buyer_type"><option value="">Select one</option><option>New hotel</option><option>Hotel renovation</option><option>Villa or private residence</option><option>Interior design studio</option><option>Importer or retailer</option></select>
-      </label>
-      <label class="f"><span class="label muted">Rooms or villas</span><input name="quantity" placeholder="e.g. 40 keys, 6 villas"></label>
-      <fieldset class="full"><legend class="label muted">Collections of interest</legend><div class="checks">{checks}</div></fieldset>
-      <label class="f full"><span class="label muted">Project notes</span><textarea name="message" placeholder="Opening date, size changes, finish, links to floor plans."></textarea></label>
+    data = {
+        "types": [{"v": v} for v in ["New hotel", "Hotel renovation", "Villa or private residence", "Restaurant or club",
+                                     "Interior design studio", "Importer or retailer"]],
+        "countries": [{"v": v} for v in ["Indonesia", "Maldives", "Singapore", "Thailand", "Vietnam", "Australia", "New Zealand",
+                                         "Japan", "United Arab Emirates", "Saudi Arabia", "Qatar", "United Kingdom", "France",
+                                         "Netherlands", "Germany", "Spain", "Italy", "United States", "Mexico"]],
+    }
+    pdata = json.dumps(data).replace("</", "<\\/")
+    cols = "".join(f'<label class="chip"><input type="checkbox" name="collections" value="{e(c["name"])}"><span>{e(c["name"])}</span></label>' for c in COLLECTIONS)
+    cols += '<label class="chip"><input type="checkbox" name="collections" value="Custom design"><span>Custom design</span></label>'
+    body = f'''<main id="main" class="bq-page">
+  <div class="bq">
+    <header class="bq-head">
+      <p class="label muted">Enquire</p>
+      <h1 class="display">Tell us about<br><em>your property.</em></h1>
+      <p>Share what you know so far. We reply within two working days with a package quote or our questions.</p>
+    </header>
+    <form id="brief" novalidate>
+      <div class="grid2">
+        {fld("name", "Name", "Your name", req=True, auto="name")}
+        {fld("email", "Email", "email@example.com", typ="email", req=True, auto="email")}
+        {fld("company", "Company", "Optional", auto="organization")}
+        {combo("location", "countries", "Country", "Optional", auto="country-name")}
+      </div>
+      {combo("project_type", "types", "Project", "Select or describe your project")}
+      <div class="fld"><span class="label muted">Collections</span><div class="chips">{cols}</div></div>
+      {fld("message", "Project details", "Room types and quantities, timeline, changes in size or finish. Anything you have.", area=True)}
+      <div class="attach">
+        <label class="link"><input type="file" id="files" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,.dwg,.dxf,.zip,.xlsx,.xls,.docx,.pptx">Attach plans or references</label>
+        <small class="muted">Optional · up to 6 files, 20 MB each</small>
+        <ul class="files" id="file-list"></ul>
+      </div>
       <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <div class="full send"><button class="btn solid" type="submit">Send enquiry</button><p class="status" id="status" role="status" aria-live="polite"></p></div>
-      <p class="full privacy">Your details are used only to answer this enquiry. No mailing list, no sharing.</p>
+      <div class="send">
+        <button class="btn solid" type="submit" id="send">Send enquiry</button>
+        <p class="direct muted">Or write to <a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="https://wa.me/{WA_NUM}" rel="noopener">WhatsApp</a></p>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
     </form>
   </div>
+  <script type="application/json" id="brief-data">{pdata}</script>
 </main>
+<script src="/assets/enquire.js?v=3" defer></script>
 '''
-    return (head("Enquire | Teakline Jepara", "Send your room types and quantities for a package quote on Teakline Jepara teak furniture.",
-                 "/enquire", "/img/c/KL-hero.webp")
+    return (head("Enquire | Teakline Jepara", "Send your project details for a package quote on Teakline Jepara teak furniture.",
+                 "/enquire", "/img/c/KL-hero.webp").replace("</head>", '<link rel="stylesheet" href="/assets/enquire.css?v=4">\n</head>')
             + header(over=False) + body + footer())
 
 

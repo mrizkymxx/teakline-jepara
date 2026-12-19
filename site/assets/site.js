@@ -73,30 +73,4 @@
     lb.addEventListener('click', function(e){ if (e.target === lb) lb.close() });
   }
 
-  // enquiry form
-  var form = document.getElementById('quote');
-  if (form) {
-    var status = document.getElementById('status'), TO = 'muhamrizky00@gmail.com';
-    var pre = new URLSearchParams(location.search).get('c');
-    if (pre) pre.split(',').forEach(function(v){ var c = form.querySelector('input[value="' + v + '"]'); if (c) c.checked = true; });
-    form.addEventListener('submit', function(e){
-      e.preventDefault();
-      status.className = 'status'; status.textContent = '';
-      var bad = [].slice.call(form.querySelectorAll('[required]')).filter(function(el){ return !el.value.trim() || (el.type === 'email' && !/^\S+@\S+\.\S+$/.test(el.value)) });
-      if (bad.length) { status.className = 'status err'; status.textContent = 'Please add your name and a valid email.'; bad[0].focus(); return; }
-      if (form._honey.value) return;
-      var data = {}; new FormData(form).forEach(function(v, k){ if (k === '_honey') return; data[k] = data[k] ? data[k] + ', ' + v : v });
-      if (!data.message) data.message = '(no message)';
-      var btn = form.querySelector('button'), label = btn.textContent; btn.disabled = true; btn.textContent = 'Sending';
-      fetch('/api/quote', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)})
-        .then(function(r){ return r.json().then(function(j){ if (!r.ok || !j.ok) throw new Error(j.error || r.status) }) })
-        .then(function(){ form.reset(); status.className = 'status ok'; status.textContent = 'Thank you. Your request has arrived. Expect a reply within two working days.' })
-        .catch(function(){
-          var body = Object.keys(data).map(function(k){ return k + ': ' + data[k] }).join('\n');
-          status.className = 'status err';
-          status.innerHTML = 'The form could not send. <a href="mailto:' + TO + '?subject=' + encodeURIComponent('Teakline project enquiry') + '&body=' + encodeURIComponent(body) + '">Send it by email instead</a>.';
-        })
-        .then(function(){ btn.disabled = false; btn.textContent = label });
-    });
-  }
 })();
