@@ -1,6 +1,6 @@
 // Receives quote requests from the contact form and forwards them to Telegram.
 // Secrets (Pages project settings): TG_TOKEN, TG_CHAT.
-const FIELDS = ["name", "company", "email", "country", "buyer_type", "quantity", "message"];
+const FIELDS = ["name", "company", "email", "country", "buyer_type", "quantity", "collections", "message"];
 
 export async function onRequestPost({ request, env }) {
   let data;

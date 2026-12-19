@@ -1,2 +1,5 @@
 node_modules/
 .wrangler/
+gen/out/*_s*.jpg
+gen/out/*_c*.jpg
+gen/out/*_prev.jpg
