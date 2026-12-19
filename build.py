@@ -197,7 +197,7 @@ def home():
         <p class="rv d1">Jepara has built furniture in teak for centuries. Joiners, weavers and finishers work in separate family workshops a few streets apart. We draw the collection, choose the workshops for each part and inspect every piece before it is packed.</p>
       </div>
       <ul>
-        <li class="rv"><div class="ri">{img("/img/m/teak.webp?2", "Solid teak dining bench with chamfered legs", 960, 1200)}</div><h3>Solid teak</h3><p>Kiln-dried, joined with mortise and tenon, finished in natural oil.</p></li>
+        <li class="rv"><div class="ri">{img("/img/m/teak.webp?3", "Solid teak dining bench with chamfered legs", 960, 1200)}</div><h3>Solid teak</h3><p>Kiln-dried, joined with mortise and tenon, finished in natural oil.</p></li>
         <li class="rv d1"><div class="ri">{img("/img/m/cane.webp", "Teak dining chair with hand-woven rattan seat and back", 960, 1200)}</div><h3>Hand-woven rattan</h3><p>Open cane and basket weave, woven by hand onto each frame.</p></li>
         <li class="rv d2"><div class="ri">{img("/img/m/linen.webp", "Teak and cane lounge chair with linen cushion", 960, 1200)}</div><h3>Linen, leather, canvas</h3><p>Upholstery in our standard fabrics or in your own, supplied to us.</p></li>
       </ul>
