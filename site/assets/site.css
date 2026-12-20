@@ -223,18 +223,13 @@ p+p{margin-top:1em}
 
 .pieces{padding-bottom:clamp(100px,12vw,180px)}
 .pieces .head{display:flex;justify-content:space-between;align-items:end;gap:24px;padding-bottom:24px;margin-bottom:clamp(40px,5vw,72px);border-bottom:1px solid var(--line)}
-.pgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(56px,6vw,96px) 24px}
+.pgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(48px,5vw,72px) 24px}
 .pc{grid-column:span 6;cursor:pointer;text-align:left;background:none;border:0;padding:0;display:block;width:100%}
 .pc.wide{grid-column:1/13}
-.pc.wide .im img{aspect-ratio:16/8.4}
-.pc.sm{grid-column:span 5}
-.pc.off{grid-column:8/13;margin-top:clamp(60px,10vw,160px)}
-.pc .im{background:var(--linen);overflow:hidden;position:relative}
-.pc .im img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform 1.6s var(--ease),opacity .55s var(--ease)}
-.pc .im img.alt{position:absolute;inset:0;opacity:0}
-.pc:hover .im img.alt,.pc:focus-visible .im img.alt{opacity:1}
-.pc:hover .im img{transform:scale(1.03)}
-.pc .vtag{position:absolute;right:12px;bottom:12px;padding:5px 10px;background:rgba(245,242,237,.9);color:var(--ink);font:500 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;pointer-events:none}
+.pc.wide .im img{aspect-ratio:16/9}
+.pc .im{background:var(--linen);overflow:hidden}
+.pc .im img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform 1.6s var(--ease)}
+.pc:hover .im img{transform:scale(1.02)}
 .lb .pic{position:relative}
 .lb .vtabs{position:absolute;bottom:28px;right:28px;display:flex;gap:6px;background:rgba(245,242,237,.92);padding:5px;border:1px solid var(--line)}
 .lb .vtab{background:none;border:0;padding:8px 14px;cursor:pointer;font:500 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);transition:background .3s var(--ease),color .3s var(--ease)}
@@ -244,7 +239,7 @@ p+p{margin-top:1em}
 .pc h3{font:400 clamp(24px,2vw,30px)/1.15 var(--serif)}
 .pc .code{color:var(--muted)}
 .pc .spec{color:var(--muted);font-size:15px;margin-top:4px}
-@media (max-width:900px){.pc,.pc.sm,.pc.off,.pc.wide{grid-column:1/13;margin-top:0}.pc.wide .im img{aspect-ratio:4/3}}
+@media (max-width:900px){.pc,.pc.wide{grid-column:1/13}.pc.wide .im img{aspect-ratio:4/3}}
 
 .package{padding:clamp(100px,12vw,170px) 0;background:var(--linen)}
 .package .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
