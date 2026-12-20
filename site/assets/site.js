@@ -50,22 +50,57 @@
     play();
   }
 
-  // lightbox for pieces
+  // room switcher on collection pages
+  var tabs = document.querySelectorAll('.room-tab');
+  var panels = document.querySelectorAll('.room-panel');
+  var pkgPanels = document.querySelectorAll('.pkg-panel');
+  var activeRoom = 'living';
+  var setRoom = function(room){
+    activeRoom = room;
+    tabs.forEach(function(t){
+      var on = t.dataset.room === room;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    panels.forEach(function(p){ p.hidden = p.dataset.room !== room; });
+    pkgPanels.forEach(function(p){ p.hidden = p.dataset.room !== room; });
+  };
+  if (tabs.length) {
+    tabs.forEach(function(t){ t.addEventListener('click', function(){ setRoom(t.dataset.room); }); });
+    var h = location.hash.replace('#','');
+    if (h === 'living' || h === 'dining' || h === 'bedroom') setRoom(h);
+  }
+
+  // lightbox for pieces (scoped to active room if tabs exist)
   var lb = document.getElementById('lb');
   if (lb) {
-    var cards = [].slice.call(document.querySelectorAll('.pc')), at = 0;
+    var activeCards = function(){
+      if (!tabs.length) return [].slice.call(document.querySelectorAll('.pc'));
+      var p = document.querySelector('.room-panel[data-room="' + activeRoom + '"]');
+      return p ? [].slice.call(p.querySelectorAll('.pc')) : [];
+    };
+    var cards = [], at = 0;
     var fill = function(i){
+      if (!cards.length) return;
       at = (i + cards.length) % cards.length;
       var d = cards[at].dataset;
-      lb.querySelector('.pic img').src = d.img;
-      lb.querySelector('.pic img').alt = d.alt;
+      var pic = lb.querySelector('.pic img');
+      if (d.img) { pic.src = d.img; pic.style.display = ''; }
+      else { pic.removeAttribute('src'); pic.style.display = 'none'; }
+      pic.alt = d.alt || '';
       lb.querySelector('.code').textContent = d.code;
       lb.querySelector('h2').textContent = d.name;
       lb.querySelector('[data-k=dim]').textContent = d.dim + ' cm';
       lb.querySelector('[data-k=mat]').textContent = d.mat;
       lb.querySelector('[data-k=qty]').textContent = d.qty;
     };
-    cards.forEach(function(c, i){ c.addEventListener('click', function(){ fill(i); lb.showModal(); }) });
+    document.querySelectorAll('.pc').forEach(function(c){
+      c.addEventListener('click', function(){
+        cards = activeCards();
+        var idx = cards.indexOf(c);
+        fill(idx >= 0 ? idx : 0);
+        lb.showModal();
+      });
+    });
     lb.querySelector('.x').addEventListener('click', function(){ lb.close() });
     lb.querySelector('[data-prev]').addEventListener('click', function(){ fill(at - 1) });
     lb.querySelector('[data-next]').addEventListener('click', function(){ fill(at + 1) });
