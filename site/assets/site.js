@@ -78,15 +78,28 @@
       var p = document.querySelector('.room-panel[data-room="' + activeRoom + '"]');
       return p ? [].slice.call(p.querySelectorAll('.pc')) : [];
     };
-    var cards = [], at = 0;
+    var cards = [], at = 0, curViews = [], curView = 0;
+    var vtabs = lb.querySelectorAll('.vtab');
+    var showView = function(vi){
+      curView = vi;
+      var pic = lb.querySelector('.pic img');
+      var src = curViews[vi] || curViews[0] || '';
+      if (src) { pic.src = src; pic.style.display = ''; }
+      else { pic.removeAttribute('src'); pic.style.display = 'none'; }
+      vtabs.forEach(function(b, idx){
+        b.setAttribute('aria-pressed', idx === vi ? 'true' : 'false');
+        b.hidden = !curViews[idx];
+      });
+    };
+    vtabs.forEach(function(b, idx){ b.addEventListener('click', function(){ showView(idx); }); });
     var fill = function(i){
       if (!cards.length) return;
       at = (i + cards.length) % cards.length;
       var d = cards[at].dataset;
+      curViews = [d.img || '', d.v2 || '', d.dt || ''];
       var pic = lb.querySelector('.pic img');
-      if (d.img) { pic.src = d.img; pic.style.display = ''; }
-      else { pic.removeAttribute('src'); pic.style.display = 'none'; }
       pic.alt = d.alt || '';
+      showView(0);
       lb.querySelector('.code').textContent = d.code;
       lb.querySelector('h2').textContent = d.name;
       lb.querySelector('[data-k=dim]').textContent = d.dim + ' cm';
