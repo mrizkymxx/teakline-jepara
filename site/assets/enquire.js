@@ -48,9 +48,12 @@
     toggle.addEventListener('mousedown', function(e){ e.preventDefault(); if (root.classList.contains('open')) close(); else { input.focus(); open() } });
   });
 
-  // Preselect collections from ?c=Name
-  var pre = new URLSearchParams(location.search).get('c');
+  // Preselect collections from ?c=Name and package from ?pkg=
+  var qs = new URLSearchParams(location.search);
+  var pre = qs.get('c');
   if (pre) pre.split(',').forEach(function(v){ var c = form.querySelector('input[name=collections][value="' + v.trim() + '"]'); if (c) c.checked = true });
+  var pkg = qs.get('pkg'), msgEl = document.getElementById('f-message');
+  if (pkg && msgEl && !msgEl.value) msgEl.value = 'Package: ' + pkg + '\nPreferred collection (Sura / Karta / Nusa): \nTarget timeline / destination port: ';
 
   // Attachments
   var files = [], picker = document.getElementById('files'), fl = document.getElementById('file-list');

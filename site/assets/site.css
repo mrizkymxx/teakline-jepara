@@ -161,6 +161,14 @@ p+p{margin-top:1em}
 .trade .top .label{grid-column:1/4;padding-top:14px;color:var(--on-night-muted)}
 .trade .top .h2{grid-column:4/11}
 .trade .top p{grid-column:4/10;margin-top:28px;color:var(--on-night-muted);max-width:36em}
+.proj-packs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:clamp(60px,8vw,100px)}
+.proj-pack{border:1px solid var(--line-night);padding:32px;display:flex;flex-direction:column;gap:14px;background:rgba(255,255,255,.02)}
+.proj-pack .num{color:var(--brass-light)}
+.proj-pack h3{font:400 28px/1.15 var(--serif)}
+.proj-pack .meta{font-size:14px;color:var(--on-night-muted)}
+.proj-pack p{font-size:15px;color:var(--on-night-muted);margin-bottom:10px}
+.proj-pack .link{margin-top:auto;align-self:flex-start}
+@media (max-width:900px){.proj-packs{grid-template-columns:1fr}}
 .steps{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line-night)}
 .steps li{padding:26px 26px 0 0}
 .steps li+li{padding-left:26px;border-left:1px solid var(--line-night)}
