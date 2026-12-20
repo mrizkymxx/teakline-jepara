@@ -50,31 +50,31 @@
     play();
   }
 
-  // room switcher on collection pages
+  // room switcher on collection pages (defaults to 'all' so Living, Dining & Bedroom are all visible)
   var tabs = document.querySelectorAll('.room-tab');
   var panels = document.querySelectorAll('.room-panel');
   var pkgPanels = document.querySelectorAll('.pkg-panel');
-  var activeRoom = 'living';
+  var activeRoom = 'all';
   var setRoom = function(room){
     activeRoom = room;
     tabs.forEach(function(t){
       var on = t.dataset.room === room;
       t.setAttribute('aria-selected', on ? 'true' : 'false');
     });
-    panels.forEach(function(p){ p.hidden = p.dataset.room !== room; });
-    pkgPanels.forEach(function(p){ p.hidden = p.dataset.room !== room; });
+    panels.forEach(function(p){ p.hidden = room !== 'all' && p.dataset.room !== room; });
+    pkgPanels.forEach(function(p){ p.hidden = room !== 'all' && p.dataset.room !== room; });
   };
   if (tabs.length) {
     tabs.forEach(function(t){ t.addEventListener('click', function(){ setRoom(t.dataset.room); }); });
     var h = location.hash.replace('#','');
-    if (h === 'living' || h === 'dining' || h === 'bedroom') setRoom(h);
+    if (h === 'all' || h === 'living' || h === 'dining' || h === 'bedroom') setRoom(h);
   }
 
-  // lightbox for pieces (scoped to active room if tabs exist)
+  // lightbox for pieces (scoped to active room if filtered)
   var lb = document.getElementById('lb');
   if (lb) {
     var activeCards = function(){
-      if (!tabs.length) return [].slice.call(document.querySelectorAll('.pc'));
+      if (!tabs.length || activeRoom === 'all') return [].slice.call(document.querySelectorAll('.pc'));
       var p = document.querySelector('.room-panel[data-room="' + activeRoom + '"]');
       return p ? [].slice.call(p.querySelectorAll('.pc')) : [];
     };

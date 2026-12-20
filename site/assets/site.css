@@ -296,6 +296,10 @@ dialog.lb[open]{display:grid;grid-template-columns:minmax(0,1fr) 400px;animation
 .room-tab[aria-selected="true"],.room-tab:hover{color:var(--ink)}
 .room-tab[aria-selected="true"]::after{transform:scaleX(1)}
 .room-panel[hidden]{display:none}
+.room-panel+.room-panel{margin-top:clamp(72px,9vw,120px);padding-top:clamp(48px,6vw,72px);border-top:1px solid var(--line)}
+.room-sub{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:clamp(28px,3.5vw,44px)}
+.room-sub h3{font:400 clamp(28px,3vw,42px)/1.1 var(--serif)}
+.pkg-panel+.pkg-panel{margin-top:44px}
 .room-banner{margin-bottom:clamp(40px,5vw,72px)}
 .room-banner img{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--linen)}
 .room-banner .cap{display:flex;justify-content:space-between;gap:16px;margin-top:14px;color:var(--muted);font-size:14px}

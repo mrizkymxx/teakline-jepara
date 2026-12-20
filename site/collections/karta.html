@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#191512">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=13">
+<link rel="stylesheet" href="/assets/site.css?v=14">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -62,7 +62,8 @@
     <div class="wrap">
       <div class="head">
         <div class="room-tabs" role="tablist" aria-label="Rooms in Karta">
-          <button class="room-tab" type="button" role="tab" data-room="living" aria-selected="true">Living</button>
+          <button class="room-tab" type="button" role="tab" data-room="all" aria-selected="true">All (15)</button>
+          <button class="room-tab" type="button" role="tab" data-room="living" aria-selected="false">Living</button>
           <button class="room-tab" type="button" role="tab" data-room="dining" aria-selected="false">Dining</button>
           <button class="room-tab" type="button" role="tab" data-room="bedroom" aria-selected="false">Bedroom</button>
         </div>
@@ -100,8 +101,8 @@
         </div>
       </div>
 
-      <div class="room-panel" data-room="dining" hidden>
-        <div class="room-banner rv"><div class="pending-box"><span>Karta · Dining Room Hero</span><small>Render queued · matching KT-L-hero DNA</small></div><div class="cap"><span>Karta · Dining Room</span><span>KT-D01 — KT-D05</span></div></div>
+      <div class="room-panel" data-room="dining">
+        <div class="room-sub"><h3>Dining Room</h3><span class="num muted">KT-D01 — KT-D05</span></div>
         <div class="pgrid">
           <button class="pc wide rv" type="button" data-img="/img/c/KT-D01.webp" data-v2="/img/c/KT-D01-v2.webp" data-dt="/img/c/KT-D01-dt.webp" data-alt="Karta dining table" data-code="KT-D01" data-name="Dining table" data-dim="220 × 98 × 76" data-mat="Solid teak chamfered top, four slim tapered square legs" data-qty="1 per dining room">
             <div class="im"><img src="/img/c/KT-D01.webp" alt="Karta dining table" width="1200" height="900" loading=lazy decoding=async></div>
@@ -131,8 +132,8 @@
         </div>
       </div>
 
-      <div class="room-panel" data-room="bedroom" hidden>
-        <div class="room-banner rv"><div class="pending-box"><span>Karta · Bedroom Hero</span><small>Render queued · matching KT-L-hero DNA</small></div><div class="cap"><span>Karta · Bedroom</span><span>KT-B01 — KT-B05</span></div></div>
+      <div class="room-panel" data-room="bedroom">
+        <div class="room-sub"><h3>Bedroom</h3><span class="num muted">KT-B01 — KT-B05</span></div>
         <div class="pgrid">
           <button class="pc wide rv" type="button" data-img="/img/c/KT-B01.webp" data-v2="/img/c/KT-B01-v2.webp" data-dt="/img/c/KT-B01-dt.webp" data-alt="Karta king bed" data-code="KT-B01" data-name="King bed" data-dim="210 × 220 × 110" data-mat="Solid teak frame, open rattan cane headboard panel, tapered legs" data-qty="1 per bedroom">
             <div class="im"><img src="/img/c/KT-B01.webp" alt="Karta king bed" width="1200" height="900" loading=lazy decoding=async></div>
@@ -182,7 +183,7 @@
         <tfoot><tr><td colspan="2" class="muted">Total pieces per living room</td><td class="n">6</td></tr></tfoot>
       </table>
 
-      <table class="pkg-panel" data-room="dining" hidden>
+      <table class="pkg-panel" data-room="dining">
         <thead><tr><th>Dining room</th><th>Dimensions (cm)</th><th class="n">Qty</th></tr></thead>
         <tbody>
           <tr><td>Dining table</td><td class="dim">220 × 98 × 76</td><td class="n">1</td></tr>
@@ -194,7 +195,7 @@
         <tfoot><tr><td colspan="2" class="muted">Total pieces per dining room</td><td class="n">13</td></tr></tfoot>
       </table>
 
-      <table class="pkg-panel" data-room="bedroom" hidden>
+      <table class="pkg-panel" data-room="bedroom">
         <thead><tr><th>Bedroom</th><th>Dimensions (cm)</th><th class="n">Qty</th></tr></thead>
         <tbody>
           <tr><td>King bed</td><td class="dim">210 × 220 × 110</td><td class="n">1</td></tr>
@@ -250,6 +251,6 @@
     <div class="base"><span>© 2026 Teakline Jepara</span><span>Images are design visualisations of each collection. Dimensions in cm, W × D × H.</span></div>
   </div>
 </footer>
-<script src="/assets/site.js?v=12" defer></script>
+<script src="/assets/site.js?v=13" defer></script>
 </body>
 </html>

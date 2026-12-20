@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#191512">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=13">
+<link rel="stylesheet" href="/assets/site.css?v=14">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -62,7 +62,8 @@
     <div class="wrap">
       <div class="head">
         <div class="room-tabs" role="tablist" aria-label="Rooms in Nusa">
-          <button class="room-tab" type="button" role="tab" data-room="living" aria-selected="true">Living</button>
+          <button class="room-tab" type="button" role="tab" data-room="all" aria-selected="true">All (15)</button>
+          <button class="room-tab" type="button" role="tab" data-room="living" aria-selected="false">Living</button>
           <button class="room-tab" type="button" role="tab" data-room="dining" aria-selected="false">Dining</button>
           <button class="room-tab" type="button" role="tab" data-room="bedroom" aria-selected="false">Bedroom</button>
         </div>
@@ -100,8 +101,8 @@
         </div>
       </div>
 
-      <div class="room-panel" data-room="dining" hidden>
-        <div class="room-banner rv"><div class="pending-box"><span>Nusa · Dining Room Hero</span><small>Render queued · matching NS-L-hero DNA</small></div><div class="cap"><span>Nusa · Dining Room</span><span>NS-D01 — NS-D05</span></div></div>
+      <div class="room-panel" data-room="dining">
+        <div class="room-sub"><h3>Dining Room</h3><span class="num muted">NS-D01 — NS-D05</span></div>
         <div class="pgrid">
           <button class="pc wide rv" type="button" data-img="/img/c/NS-D01.webp" data-v2="/img/c/NS-D01-v2.webp" data-dt="/img/c/NS-D01-dt.webp" data-alt="Nusa bullnose dining table" data-code="NS-D01" data-name="Bullnose dining table" data-dim="240 × 105 × 76" data-mat="Thick solid teak plank top with bullnose edge, bridle-jointed sled legs" data-qty="1 per dining room">
             <div class="im"><img src="/img/c/NS-D01.webp" alt="Nusa bullnose dining table" width="1200" height="900" loading=lazy decoding=async></div>
@@ -131,8 +132,8 @@
         </div>
       </div>
 
-      <div class="room-panel" data-room="bedroom" hidden>
-        <div class="room-banner rv"><div class="pending-box"><span>Nusa · Bedroom Hero</span><small>Render queued · matching NS-L-hero DNA</small></div><div class="cap"><span>Nusa · Bedroom</span><span>NS-B01 — NS-B05</span></div></div>
+      <div class="room-panel" data-room="bedroom">
+        <div class="room-sub"><h3>Bedroom</h3><span class="num muted">NS-B01 — NS-B05</span></div>
         <div class="pgrid">
           <button class="pc wide rv" type="button" data-img="/img/c/NS-B01.webp" data-v2="/img/c/NS-B01-v2.webp" data-dt="/img/c/NS-B01-dt.webp" data-alt="Nusa low platform king bed" data-code="NS-B01" data-name="Low platform king bed" data-dim="218 × 228 × 104" data-mat="Bullnose teak platform frame, woven-cord headboard panels, sled feet" data-qty="1 per bedroom">
             <div class="im"><img src="/img/c/NS-B01.webp" alt="Nusa low platform king bed" width="1200" height="900" loading=lazy decoding=async></div>
@@ -182,7 +183,7 @@
         <tfoot><tr><td colspan="2" class="muted">Total pieces per living room</td><td class="n">6</td></tr></tfoot>
       </table>
 
-      <table class="pkg-panel" data-room="dining" hidden>
+      <table class="pkg-panel" data-room="dining">
         <thead><tr><th>Dining room</th><th>Dimensions (cm)</th><th class="n">Qty</th></tr></thead>
         <tbody>
           <tr><td>Bullnose dining table</td><td class="dim">240 × 105 × 76</td><td class="n">1</td></tr>
@@ -194,7 +195,7 @@
         <tfoot><tr><td colspan="2" class="muted">Total pieces per dining room</td><td class="n">11</td></tr></tfoot>
       </table>
 
-      <table class="pkg-panel" data-room="bedroom" hidden>
+      <table class="pkg-panel" data-room="bedroom">
         <thead><tr><th>Bedroom</th><th>Dimensions (cm)</th><th class="n">Qty</th></tr></thead>
         <tbody>
           <tr><td>Low platform king bed</td><td class="dim">218 × 228 × 104</td><td class="n">1</td></tr>
@@ -250,6 +251,6 @@
     <div class="base"><span>© 2026 Teakline Jepara</span><span>Images are design visualisations of each collection. Dimensions in cm, W × D × H.</span></div>
   </div>
 </footer>
-<script src="/assets/site.js?v=12" defer></script>
+<script src="/assets/site.js?v=13" defer></script>
 </body>
 </html>
