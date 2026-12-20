@@ -6,7 +6,7 @@
   if (hd) {
     var overHero = hd.hasAttribute('data-over');
     var onScroll = function(){
-      var solid = !overHero || scrollY > innerHeight * 0.8 - 84;
+      var solid = !overHero || scrollY > 120;
       hd.classList.toggle('solid', solid);
       hd.classList.toggle('over', !solid);
     };
@@ -28,7 +28,7 @@
   // reveal
   var els = document.querySelectorAll('.rv,.ri');
   if ('IntersectionObserver' in window && !reduce) {
-    var io = new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px'});
+    var io = new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -3% 0px'});
     els.forEach(function(el){io.observe(el)});
   } else els.forEach(function(el){el.classList.add('in')});
 
