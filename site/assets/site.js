@@ -121,20 +121,16 @@
     lb.addEventListener('click', function(e){ if (e.target === lb) lb.close() });
   }
 
-  // ambient hero & room videos: play only when visible, respect reduced motion
+  // ambient hero & room videos: play only when visible
   var vids = document.querySelectorAll('video[autoplay]');
-  if (vids.length) {
-    if (reduce) {
-      vids.forEach(function(v){ v.removeAttribute('autoplay'); v.pause(); });
-    } else if ('IntersectionObserver' in window) {
-      var vio = new IntersectionObserver(function(es){
-        es.forEach(function(e){
-          if (e.isIntersecting) e.target.play().catch(function(){});
-          else e.target.pause();
-        });
-      }, {threshold: 0.15});
-      vids.forEach(function(v){ vio.observe(v); });
-    }
+  if (vids.length && 'IntersectionObserver' in window) {
+    var vio = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (e.isIntersecting) e.target.play().catch(function(){});
+        else e.target.pause();
+      });
+    }, {threshold: 0.15});
+    vids.forEach(function(v){ vio.observe(v); });
   }
 
 })();
