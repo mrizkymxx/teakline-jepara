@@ -1,5 +1,5 @@
 // Safe domain-native click tracker: https://teakline.site/d/<client-slug>
-// Optional ?to=web | enquire (defaults to the 2026 Lookbook & CAD PDF).
+// Optional ?to=pdf | enquire (defaults to the main website https://teakline.site/).
 // Uses context.waitUntil so the client redirect is instant, and filters link-preview bots.
 
 const BOT_UA = /bot|crawl|spider|slurp|facebookexternalhit|whatsapp|telegram|slack|discord|linkedin|twitter|preview|googleimageproxy|bingpreview|outlook|apple-pubsub|curl|wget|python/i;
@@ -17,8 +17,8 @@ export async function onRequestGet(context) {
   const url = new URL(request.url);
   const rawSlug = Array.isArray(params.slug) ? params.slug.join("-") : String(params.slug || "direct");
   const slug = rawSlug.replace(/[^a-zA-Z0-9._-]/g, "").slice(0, 80) || "direct";
-  const toKey = (url.searchParams.get("to") || "pdf").toLowerCase();
-  const dest = TARGETS[toKey] || TARGETS.pdf;
+  const toKey = (url.searchParams.get("to") || "web").toLowerCase();
+  const dest = TARGETS[toKey] || TARGETS.web;
 
   const ua = request.headers.get("user-agent") || "";
   const purpose = request.headers.get("purpose") || request.headers.get("sec-purpose") || "";
