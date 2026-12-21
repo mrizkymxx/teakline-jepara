@@ -2,7 +2,7 @@
   var form = document.getElementById('brief');
   if (!form) return;
   var DATA = JSON.parse(document.getElementById('brief-data').textContent);
-  var EMAIL = 'kiky@teakline.site';
+  var EMAIL = 'atelier@teakline.site';
   var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c] }) };
   var uid = 0;
 
