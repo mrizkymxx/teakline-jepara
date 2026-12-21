@@ -94,14 +94,19 @@
     if (!/^\S+@\S+\.\S+$/.test(d.email)) bad.push([form.elements.email, 'Please add a valid email.']);
     if (bad.length){ bad.forEach(function(b){ mark(b[0], b[1]) }); bad[0][0].focus(); return }
     if (form.elements._honey.value) return;
+    var tsEl = form.querySelector('input[name="cf-turnstile-response"]');
+    var tsToken = tsEl ? tsEl.value.trim() : '';
+    if (!tsToken){ status.className = 'status err'; status.textContent = 'Please complete the verification check above before sending.'; return }
     var fd = new FormData();
     Object.keys(d).forEach(function(k){ if (d[k]) fd.append(k, d[k]) });
+    fd.append('cf-turnstile-response', tsToken);
     files.forEach(function(f){ fd.append('files', f, f.name) });
     var label = btn.textContent; btn.disabled = true; btn.textContent = 'Sending';
     fetch('/api/quote', {method:'POST', body:fd})
       .then(function(r){ return r.json().then(function(j){ if (!r.ok || !j.ok) throw new Error(j.error || r.status) }) })
-      .then(function(){ form.reset(); files = []; renderFiles(); status.className = 'status ok'; status.textContent = 'Thank you, ' + d.name.split(' ')[0] + '. Your enquiry has arrived. Expect a reply within two working days.' })
+      .then(function(){ form.reset(); files = []; renderFiles(); if (window.turnstile) turnstile.reset(); status.className = 'status ok'; status.textContent = 'Thank you, ' + d.name.split(' ')[0] + '. Your enquiry has arrived. Expect a reply within two working days.' })
       .catch(function(){
+        if (window.turnstile) turnstile.reset();
         var body = Object.keys(d).filter(function(k){ return d[k] }).map(function(k){ return k + ': ' + d[k] }).join('\n');
         status.className = 'status err';
         status.innerHTML = 'The form could not send. <a href="mailto:' + EMAIL + '?subject=' + encodeURIComponent('Teakline project enquiry') + '&body=' + encodeURIComponent(body) + '">Send it by email instead</a>.';
