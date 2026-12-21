@@ -1,5 +1,5 @@
-// Receives project enquiries (multipart with optional files, or JSON) and forwards them to Telegram.
-// Secrets (Pages project settings): TG_TOKEN, TG_CHAT.
+// Receives project enquiries (multipart with optional files, or JSON) and forwards them to Telegram and email.
+// Secrets (Pages project settings): TG_TOKEN, TG_CHAT, RESEND_API_KEY.
 const LABELS = {
   name: "Name", role: "Role", company: "Company", email: "Email", phone: "Phone", contact_pref: "Contact via",
   project_type: "Project", location: "Location", opening: "Opening", timeline: "Timeline", budget: "Budget",
@@ -8,6 +8,18 @@ const LABELS = {
 };
 const MAX_FILES = 6;
 const MAX_BYTES = 20 * 1024 * 1024;
+const TO_EMAIL = "atelier@teakline.site";
+
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+function toBase64(buf) {
+  const bytes = new Uint8Array(buf);
+  let bin = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) {
+    bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  }
+  return btoa(bin);
+}
 
 export async function onRequestPost({ request, env }) {
   const fields = {};
@@ -35,32 +47,76 @@ export async function onRequestPost({ request, env }) {
 
   const order = Object.keys(LABELS).filter((k) => clean[k]);
   const extra = Object.keys(clean).filter((k) => !(k in LABELS) && clean[k]);
-  const lines = [...order, ...extra].map((k) => {
-    const label = LABELS[k] || k;
-    return clean[k].includes("\n") ? `${label}:\n${clean[k]}` : `${label}: ${clean[k]}`;
-  });
+  const keys = [...order, ...extra];
+
   const country = request.headers.get("cf-ipcountry") || "?";
-  let text = `New Teakline enquiry\n\n${lines.join("\n")}\n\nFiles: ${files.length}\nIP country: ${country}\nTime: ${new Date().toISOString()}`;
-  if (text.length > 4000) text = text.slice(0, 3990) + "\n[cut]";
+  const now = new Date().toISOString();
+
+  // 1. Structured HTML message for Telegram
+  const tgRows = keys.map((k) => {
+    const label = esc(LABELS[k] || k);
+    const val = esc(clean[k]);
+    return clean[k].includes("\n") ? `<b>${label}:</b>\n${val}` : `<b>${label}:</b> ${val}`;
+  });
+  let tgText = `<b>New Teakline Enquiry</b>\n\n${tgRows.join("\n")}\n\n<b>Attachments:</b> ${files.length}\n<b>IP Country:</b> ${esc(country)}\n<b>Time:</b> ${esc(now)}`;
+  if (tgText.length > 4000) tgText = tgText.slice(0, 3990) + "\n[cut]";
 
   const api = `https://api.telegram.org/bot${env.TG_TOKEN}`;
-  const r = await fetch(`${api}/sendMessage`, {
+  const tgPromise = fetch(`${api}/sendMessage`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ chat_id: env.TG_CHAT, text, disable_web_page_preview: true }),
+    body: JSON.stringify({ chat_id: env.TG_CHAT, text: tgText, parse_mode: "HTML", disable_web_page_preview: true }),
   });
-  if (!r.ok) return json({ ok: false, error: "notify_failed" }, 502);
+
+  // 2. Email notification via Resend (with attachments if <= 20 MB total)
+  let emailPromise = Promise.resolve({ ok: false, skipped: true });
+  if (env.RESEND_API_KEY) {
+    const plainRows = keys.map((k) => {
+      const label = LABELS[k] || k;
+      return clean[k].includes("\n") ? `${label}:\n${clean[k]}` : `${label}: ${clean[k]}`;
+    });
+    const htmlRows = keys.map((k) => {
+      const label = esc(LABELS[k] || k);
+      const val = esc(clean[k]).replace(/\n/g, "<br>");
+      return `<tr><td style="padding:6px 14px 6px 0;color:#776D62;vertical-align:top;white-space:nowrap"><b>${label}</b></td><td style="padding:6px 0;color:#1D1915">${val}</td></tr>`;
+    }).join("");
+
+    const totalSize = files.reduce((s, f) => s + f.size, 0);
+    const attachments = totalSize <= 20 * 1024 * 1024
+      ? await Promise.all(files.map(async (f) => ({ filename: f.name, content: toBase64(await f.arrayBuffer()) })))
+      : [];
+
+    const subject = `New Enquiry — ${clean.name}${clean.company ? ` (${clean.company})` : ""}`;
+    emailPromise = fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        from: `Teakline Enquiries <${TO_EMAIL}>`,
+        to: [TO_EMAIL],
+        reply_to: clean.email,
+        subject,
+        text: `New Teakline Enquiry\n\n${plainRows.join("\n")}\n\nAttachments: ${files.length}\nIP Country: ${country}\nTime: ${now}`,
+        html: `<div style="font-family:Georgia,serif;color:#1D1915;max-width:600px"><h2 style="font-weight:400;margin:0 0 16px">New Teakline Enquiry</h2><table style="border-collapse:collapse;font-family:Arial,sans-serif;font-size:14px">${htmlRows}</table><p style="font-family:Arial,sans-serif;font-size:12px;color:#776D62;margin-top:20px">Attachments: ${files.length} · IP Country: ${esc(country)} · ${esc(now)}</p></div>`,
+        ...(attachments.length ? { attachments } : {}),
+      }),
+    });
+  }
+
+  const [tgRes, emailRes] = await Promise.all([tgPromise, emailPromise]);
+  if (!tgRes.ok && !emailRes.ok) return json({ ok: false, error: "notify_failed" }, 502);
 
   let sent = 0;
-  for (const f of files) {
-    const body = new FormData();
-    body.append("chat_id", env.TG_CHAT);
-    body.append("caption", `${clean.name}${clean.company ? `, ${clean.company}` : ""}: ${f.name}`.slice(0, 1000));
-    body.append("document", f, f.name);
-    const d = await fetch(`${api}/sendDocument`, { method: "POST", body });
-    if (d.ok) sent++;
+  if (tgRes.ok) {
+    for (const f of files) {
+      const body = new FormData();
+      body.append("chat_id", env.TG_CHAT);
+      body.append("caption", `${clean.name}${clean.company ? `, ${clean.company}` : ""}: ${f.name}`.slice(0, 1000));
+      body.append("document", f, f.name);
+      const d = await fetch(`${api}/sendDocument`, { method: "POST", body });
+      if (d.ok) sent++;
+    }
   }
-  return json({ ok: true, files: files.length, files_sent: sent });
+  return json({ ok: true, tg: tgRes.ok, email: Boolean(emailRes.ok), files: files.length, files_sent: sent });
 }
 
 function json(body, status = 200) {
