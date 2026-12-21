@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#8A5527"/><text x="32" y="45" font-family="Georgia,serif" font-size="38" fill="#F5F1E8" text-anchor="middle">T</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#191512"/>
+  <circle cx="256" cy="256" r="212" fill="none" stroke="#C9A77A" stroke-width="2" stroke-opacity="0.38"/>
+  <rect x="136" y="156" width="240" height="24" fill="#EFE9DF"/>
+  <rect x="244" y="180" width="24" height="176" fill="#EFE9DF"/>
+  <rect x="172" y="216" width="16" height="140" fill="#C9A77A"/>
+  <rect x="324" y="216" width="16" height="140" fill="#C9A77A"/>
+</svg>
