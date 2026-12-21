@@ -207,6 +207,8 @@ p+p{margin-top:1em}
 .ft{background:var(--night);color:var(--on-night);padding:clamp(80px,9vw,120px) 0 36px}
 .ft .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
 .ft .mark{grid-column:1/5;text-align:left;padding-left:0;font-size:30px}
+.ft .mark svg{display:block;margin-bottom:16px}
+.intro-seal{display:block;margin-bottom:14px}
 .ft .col{grid-column:span 2}
 .ft .col.wide{grid-column:span 4}
 .ft h4{color:var(--on-night-muted);margin-bottom:16px}
